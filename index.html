@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Student Results Dashboard</h2>
+
+    <div class="container">
+
+        <!-- LEFT TABLE -->
+        <div class="table-box">
+            <h3>Results (Pass/Fail)</h3>
+            <table border="1">
+                <tr>
+                    <th>Name</th>
+                    <th>Result</th>
+                </tr>
+                <tr>
+                    <td>Aman</td>
+                    <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                    <td>Riya</td>
+                    <td class="fail">Fail</td>
+                </tr>
+                <tr>
+                    <td>Rahul</td>
+                    <td class="pass">Pass</td>
+                </tr>
+                <tr>
+                    <td>Neha</td>
+                    <td class="pass">Pass</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- RIGHT TABLE -->
+        <div class="table-box">
+            <h3>CGPA</h3>
+            <table border="1">
+                <tr>
+                    <th>Name</th>
+                    <th>CGPA</th>
+                </tr>
+                <tr>
+                    <td>Aman</td>
+                    <td class="cgpa">8.5</td>
+                </tr>
+                <tr>
+                    <td>Riya</td>
+                    <td class="cgpa">5.2</td>
+                </tr>
+                <tr>
+                    <td>Rahul</td>
+                    <td class="cgpa">9.1</td>
+                </tr>
+                <tr>
+                    <td>Neha</td>
+                    <td class="cgpa">8.8</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<!-- style.css -->
+ 
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .table-box {
+            width: 48%;
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Custom colors for pass/fail */
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* CGPA highlight */
+        .cgpa {
+            color: #6a1b9a;
+            font-weight: bold;
+        }
+    
+
+<!-- package.json -->
+ {
+  "name": "15",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+    
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
+
+<!-- app.js -->
+ const express = require('express');
+const path = require('path');
+
+const app = express();
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+module.exports = app;
+
+app.listen(3000,()=>{
+    console.log('Server Started..');
+    
+});
